@@ -34,26 +34,42 @@ public class FuncionarioBusiness {
 
 		dao.insertFuncionario(funcionarioVo);
 		
-	}	
-	
-	public List<FuncionarioVo> filtrarFuncionarios(FuncionarioFilter filter){
+	}
+
+	public List<FuncionarioVo> filtrarFuncionarios(
+			FuncionarioFilter filter) {
+
 		List<FuncionarioVo> funcionarios = new ArrayList<>();
-		
+
 		switch (filter.getOpcoesCombo()) {
+
 			case ID:
 				try {
-					Integer codigo = Integer.parseInt(filter.getValorBusca());
-					funcionarios.add(dao.findByCodigo(codigo));
-				}catch (NumberFormatException e) {
-					throw new BusinessException(FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO);
+					Integer codigo = Integer.parseInt(
+							filter.getValorBusca()
+					);
+
+					FuncionarioVo funcionario =
+							dao.findByCodigo(codigo);
+
+					if (funcionario != null) {
+						funcionarios.add(funcionario);
+					}
+
+				} catch (NumberFormatException e) {
+					throw new BusinessException(
+							FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO
+					);
 				}
-			break;
+				break;
 
 			case NOME:
-				funcionarios.addAll(dao.findAllByNome(filter.getValorBusca()));
-			break;
+				funcionarios.addAll(
+						dao.findAllByNome(filter.getValorBusca())
+				);
+				break;
 		}
-		
+
 		return funcionarios;
 	}
 	
