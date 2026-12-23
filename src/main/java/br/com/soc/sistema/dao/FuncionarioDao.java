@@ -5,10 +5,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import br.com.soc.sistema.vo.FuncionarioVo;
+import br.com.soc.sistema.exception.TechnicalException;
 
 public class FuncionarioDao extends Dao {
 	
@@ -22,7 +22,9 @@ public class FuncionarioDao extends Dao {
 			ps.setString(i++, funcionarioVo.getNome());
 			ps.executeUpdate();
 		}catch (SQLException e) {
-			e.printStackTrace();
+			throw new TechnicalException(
+					"Não foi possível cadastrar o funcionário.", e
+			);
 		}
 	}
 	
@@ -44,10 +46,11 @@ public class FuncionarioDao extends Dao {
 			}
 			return funcionarios;
 		}catch (SQLException e) {
-			e.printStackTrace();
+			throw new TechnicalException(
+					"Não foi possível listar os funcionários.", e
+			);
 		}
 		
-		return Collections.emptyList();
 	}
 	
 	public List<FuncionarioVo> findAllByNome(String nome){
@@ -74,9 +77,10 @@ public class FuncionarioDao extends Dao {
 				return funcionarios;
 			}
 		}catch (SQLException e) {
-			e.printStackTrace();
-		}		
-		return Collections.emptyList();
+			throw new TechnicalException(
+					"Não foi possível pesquisar funcionários por nome.", e
+			);
+		}
 	}
 	
 	public FuncionarioVo findByCodigo(Integer codigo){
@@ -100,8 +104,9 @@ public class FuncionarioDao extends Dao {
 				return vo;
 			}
 		}catch (SQLException e) {
-			e.printStackTrace();
-		}		
-		return null;
+			throw new TechnicalException(
+					"Não foi possível consultar o funcionário pelo código.", e
+			);
+		}
 	}
 }

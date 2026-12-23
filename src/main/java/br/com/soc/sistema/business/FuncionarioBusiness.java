@@ -22,14 +22,17 @@ public class FuncionarioBusiness {
 	}	
 	
 	public void salvarFuncionario(FuncionarioVo funcionarioVo) {
-		try {
-			if(funcionarioVo.getNome().isEmpty())
-				throw new IllegalArgumentException("Nome nao pode ser em branco");
-			
-			dao.insertFuncionario(funcionarioVo);
-		} catch (Exception e) {
-			throw new BusinessException("Nao foi possivel realizar a inclusao do registro");
+
+		if (funcionarioVo == null ||
+				funcionarioVo.getNome() == null ||
+				funcionarioVo.getNome().trim().isEmpty()) {
+
+			throw new BusinessException(
+					"O nome do funcionário é obrigatório."
+			);
 		}
+
+		dao.insertFuncionario(funcionarioVo);
 		
 	}	
 	
