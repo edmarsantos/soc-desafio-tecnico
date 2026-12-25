@@ -11,16 +11,15 @@ import br.com.soc.sistema.vo.FuncionarioVo;
 public class FuncionarioBusiness {
 
 	private static final String FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO = "Foi informado um caracter no lugar de um numero";
-	private FuncionarioDao dao;
-	
-	public FuncionarioBusiness() {
-		this.dao = new FuncionarioDao();
+
+	public List<FuncionarioVo> trazerTodosOsFuncionarios() {
+
+		try (FuncionarioDao dao = new FuncionarioDao()) {
+
+			return dao.findAllFuncionarios();
+		}
 	}
-	
-	public List<FuncionarioVo> trazerTodosOsFuncionarios(){
-		return dao.findAllFuncionarios();
-	}	
-	
+
 	public void salvarFuncionario(FuncionarioVo funcionarioVo) {
 
 		if (funcionarioVo == null ||
@@ -32,8 +31,10 @@ public class FuncionarioBusiness {
 			);
 		}
 
-		dao.insertFuncionario(funcionarioVo);
-		
+		try (FuncionarioDao dao = new FuncionarioDao()) {
+
+			dao.insertFuncionario(funcionarioVo);
+		}
 	}
 
 	public List<FuncionarioVo> filtrarFuncionarios(
@@ -41,43 +42,49 @@ public class FuncionarioBusiness {
 
 		List<FuncionarioVo> funcionarios = new ArrayList<>();
 
-		switch (filter.getOpcoesCombo()) {
+		try (FuncionarioDao dao = new FuncionarioDao()) {
 
-			case ID:
-				try {
-					Integer codigo = Integer.parseInt(
-							filter.getValorBusca()
-					);
+			switch (filter.getOpcoesCombo()) {
 
-					FuncionarioVo funcionario =
-							dao.findByCodigo(codigo);
+				case ID:
+					try {
+						Integer codigo = Integer.parseInt(
+								filter.getValorBusca()
+						);
 
-					if (funcionario != null) {
-						funcionarios.add(funcionario);
+						FuncionarioVo funcionario =
+								dao.findByCodigo(codigo);
+
+						if (funcionario != null) {
+							funcionarios.add(funcionario);
+						}
+
+					} catch (NumberFormatException e) {
+						throw new BusinessException(
+								FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO
+						);
 					}
+					break;
 
-				} catch (NumberFormatException e) {
-					throw new BusinessException(
-							FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO
+				case NOME:
+					funcionarios.addAll(
+							dao.findAllByNome(filter.getValorBusca())
 					);
-				}
-				break;
-
-			case NOME:
-				funcionarios.addAll(
-						dao.findAllByNome(filter.getValorBusca())
-				);
-				break;
+					break;
+			}
 		}
 
 		return funcionarios;
 	}
-	
+
 	public FuncionarioVo buscarFuncionarioPor(String codigo) {
-		try {
+
+		try (FuncionarioDao dao = new FuncionarioDao()) {
+
 			Integer cod = Integer.parseInt(codigo);
 			return dao.findByCodigo(cod);
-		}catch (NumberFormatException e) {
+
+		} catch (NumberFormatException e) {
 			throw new BusinessException(FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO);
 		}
 	}
