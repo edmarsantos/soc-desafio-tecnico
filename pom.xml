@@ -78,9 +78,9 @@
             <artifactId>jetty-maven-plugin</artifactId>
             <version>9.4.7.v20170914</version>
             <configuration>
-                <webApp>
-                    <contextPath>/${build.finalName}</contextPath>
-                </webApp>
+				<webApp>
+					<contextPath>/${project.build.finalName}</contextPath>
+				</webApp>
                 <stopKey>CTRL+C</stopKey>
                 <stopPort>8999</stopPort>
                 <scanIntervalSeconds>10</scanIntervalSeconds>

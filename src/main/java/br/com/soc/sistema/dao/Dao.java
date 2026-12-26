@@ -6,63 +6,81 @@ import java.sql.SQLException;
 
 import br.com.soc.sistema.exception.TechnicalException;
 
-public abstract class Dao implements AutoCloseable{
+public abstract class Dao implements AutoCloseable {
 
-	private static boolean primeiraInicializacao = true;
-	private Connection con = null;
-	
+	private static final String URL =
+			"jdbc:h2:mem:avaliacao;"
+					+ "DB_CLOSE_DELAY=-1;"
+					+ "DATABASE_TO_UPPER=false;";
+
+	private static final String SCRIPT_INICIALIZACAO =
+			"INIT=runscript from "
+					+ "'classpath:CRIA_TABELAS_E_INSERE_REGISTROS_INICIAIS.sql';";
+
+	private static boolean bancoInicializado = false;
+
+	private Connection con;
+	private boolean encerrado = false;
+
 	public Dao() {
-		conectar();
+		inicializarBanco();
 	}
-	
-	private void conectar() {
-		StringBuilder urlBuilder = new StringBuilder("jdbc:h2:mem:avaliacao;")
-										.append("DB_CLOSE_DELAY=-1;")
-										.append("DATABASE_TO_UPPER=false;");
-		
-		if(primeiraInicializacao) {
-			urlBuilder.append("INIT=runscript from 'classpath:CRIA_TABELAS_E_INSERE_REGISTROS_INICIAIS.sql';");
-			primeiraInicializacao = false;
-		}		
-		
-		 try {	 
-			 Class.forName("org.h2.Driver");
-			 con = DriverManager.getConnection(urlBuilder.toString());
-        } catch (SQLException ex) {
-        	ex.printStackTrace();
-            throw new TechnicalException("Ocorreu um problema na tentativa de conexao", ex);
-        } catch (ClassNotFoundException e) {
-			e.printStackTrace();
+
+	private static synchronized void inicializarBanco() {
+
+		if (bancoInicializado) {
+			return;
 		}
-	}	
-	
-	private void fechar() throws SQLException {
-		if(con == null)
-			throw new TechnicalException("Conexao nao foi criada");
-		
-		if(con.isClosed())
-			throw new TechnicalException("Conexao ja foi encerrada");
-		
-		con.close();
+
+		try {
+			Class.forName("org.h2.Driver");
+
+			try (Connection conexao =
+						 DriverManager.getConnection(
+								 URL + SCRIPT_INICIALIZACAO)) {
+
+			}
+
+			bancoInicializado = true;
+
+		} catch (ClassNotFoundException | SQLException e) {
+
+			throw new TechnicalException("Não foi possível inicializar o banco de dados.",e);
+		}
+	}
+
+	protected Connection getConexao() throws SQLException {
+
+		if (encerrado) {
+			throw new SQLException("O DAO já foi encerrado.");
+		}
+
+		if (con == null || con.isClosed()) {
+			con = DriverManager.getConnection(URL);
+		}
+
+		return con;
 	}
 
 	@Override
-	public void close() throws Exception {
-		try{
-			fechar();		
-		}catch (SQLException e) {
-			e.printStackTrace();
+	public void close() {
+
+		if (encerrado) {
+			return;
+		}
+
+		try {
+
+			if (con != null && !con.isClosed()) {
+				con.close();
+			}
+
+			con = null;
+			encerrado = true;
+
+		} catch (SQLException e) {
+
+			throw new TechnicalException("Não foi possível encerrar a conexão.",e);
 		}
 	}
-
-	/**
-	 * retorna uma conexao
-	 * @return
-	 * @throws SQLException 
-	 */
-	protected Connection getConexao() throws SQLException {
-		if(con == null || con.isClosed())
-			conectar();
-		return con;
-	}	
 }
