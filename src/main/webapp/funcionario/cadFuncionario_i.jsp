@@ -10,7 +10,14 @@
 	<body class="bg-secondary">
 
 		<div class="container">
-			<s:form action="/novoFuncionarios.action">
+
+		 <s:if test="hasActionErrors()">
+                    <div class="alert alert-danger mt-3" role="alert">
+                        <s:actionerror/>
+                    </div>
+                </s:if>
+
+			<s:form action="/novoFuncionarios.action" method="post">
 
 				<div class="card mt-5">
 					<div class="card-header">
@@ -49,11 +56,26 @@
 					</div>
 
 					<div class="card-footer">
-						<div class="form-row">
-							<button class="btn btn-primary col-sm-4 offset-sm-1">Salvar</button>
-							<button type="reset" class="btn btn-secondary col-sm-4 offset-sm-2">Limpar Formulario</button>
-						</div>
-					</div>
+
+                        <div class="form-row">
+
+                            <button type="submit"
+                                    class="btn btn-primary col-sm-4 offset-sm-1">
+                                Salvar
+                            </button>
+
+                            <s:url action="novoFuncionarios"
+                                   var="limparFormulario"
+                                   includeParams="none"/>
+
+                            <a href="${limparFormulario}"
+                               class="btn btn-secondary col-sm-4 offset-sm-2">
+                                Limpar Formulário
+                            </a>
+
+                        </div>
+
+                    </div>
 				</div>
 			</s:form>			
 		</div>

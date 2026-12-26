@@ -20,7 +20,15 @@ public class FuncionarioFilter {
 	}
 
 	public FuncionarioFilter setOpcoesCombo(String codigo) {
+		if (codigo == null || codigo.trim().isEmpty()) {
+
+			this.opcoesCombo = null;
+
+			return this;
+		}
+
 		this.opcoesCombo = OpcoesComboBuscar.buscarPor(codigo);
+
 		return this;
 	}	
 	

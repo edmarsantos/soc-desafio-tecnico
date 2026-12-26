@@ -9,6 +9,18 @@
 	</head>
 	<body class="bg-secondary">	
 		<div class="container">
+		<s:if test="hasActionErrors()">
+            <div class="alert alert-danger mt-3" role="alert">
+                <s:actionerror/>
+            </div>
+        </s:if>
+
+          <s:if test="hasActionMessages()">
+                    <div class="alert alert-info mt-3" role="alert">
+                        <s:actionmessage/>
+                    </div>
+                </s:if>
+
 			<div class="row mt-5 mb-2">
 				<div class="col-sm p-0">
 					<s:form action="/filtrarFuncionarios.action">

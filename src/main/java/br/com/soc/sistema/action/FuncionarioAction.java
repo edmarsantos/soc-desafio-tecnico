@@ -3,8 +3,10 @@ package br.com.soc.sistema.action;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.apache.struts2.ServletActionContext;
 
 import br.com.soc.sistema.business.FuncionarioBusiness;
+import br.com.soc.sistema.exception.BusinessException;
 import br.com.soc.sistema.filter.FuncionarioFilter;
 import br.com.soc.sistema.infra.Action;
 import br.com.soc.sistema.infra.OpcoesComboBuscar;
@@ -24,21 +26,45 @@ public class FuncionarioAction extends Action {
 	}
 	
 	public String filtrar() {
-		if(filtrar.isNullOpcoesCombo())
-			return REDIRECT;
-		
-		funcionarios = business.filtrarFuncionarios(filtrar);
-		
+		try {
+
+			funcionarios = business.filtrarFuncionarios(filtrar);
+
+			if (funcionarios.isEmpty()) {
+
+				addActionMessage(
+						"Nenhum funcionário encontrado."
+				);
+			}
+
+		} catch (BusinessException e) {
+
+			addActionError(e.getMessage());
+
+		}
+
 		return SUCCESS;
 	}
 	
 	public String novo() {
-		if(funcionarioVo.getNome() == null)
+		if (!"POST".equalsIgnoreCase(
+				ServletActionContext.getRequest().getMethod())) {
+
 			return INPUT;
-		
-		business.salvarFuncionario(funcionarioVo);
-		
-		return REDIRECT;
+		}
+
+		try {
+
+			business.salvarFuncionario(funcionarioVo);
+
+			return REDIRECT;
+
+		} catch (BusinessException e) {
+
+			addActionError(e.getMessage());
+
+			return INPUT;
+		}
 	}
 	
 	public String editar() {

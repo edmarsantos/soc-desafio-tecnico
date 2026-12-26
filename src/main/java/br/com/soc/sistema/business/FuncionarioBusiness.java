@@ -31,6 +31,16 @@ public class FuncionarioBusiness {
 			);
 		}
 
+		String nome = funcionarioVo.getNome().trim();
+
+		if (nome.length() > 255) {
+			throw new BusinessException(
+					"O nome deve possuir no máximo 255 caracteres."
+			);
+		}
+
+		funcionarioVo.setNome(nome);
+
 		try (FuncionarioDao dao = new FuncionarioDao()) {
 
 			dao.insertFuncionario(funcionarioVo);
@@ -42,15 +52,31 @@ public class FuncionarioBusiness {
 
 		List<FuncionarioVo> funcionarios = new ArrayList<>();
 
+		if (filter == null || filter.getOpcoesCombo() == null) {
+			throw new BusinessException(
+					"Selecione uma opção de pesquisa."
+			);
+		}
+
+		String valorBusca = filter.getValorBusca();
+
+		if (valorBusca == null || valorBusca.trim().isEmpty()) {
+			throw new BusinessException(
+					"Informe um valor para pesquisa."
+			);
+		}
+
+		valorBusca = valorBusca.trim();
+
+
 		try (FuncionarioDao dao = new FuncionarioDao()) {
 
 			switch (filter.getOpcoesCombo()) {
 
 				case ID:
 					try {
-						Integer codigo = Integer.parseInt(
-								filter.getValorBusca()
-						);
+
+						Integer codigo = Integer.parseInt(valorBusca);
 
 						FuncionarioVo funcionario =
 								dao.findByCodigo(codigo);
@@ -61,14 +87,14 @@ public class FuncionarioBusiness {
 
 					} catch (NumberFormatException e) {
 						throw new BusinessException(
-								FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO
+								"Informe um código numérico válido."
 						);
 					}
 					break;
 
 				case NOME:
 					funcionarios.addAll(
-							dao.findAllByNome(filter.getValorBusca())
+							dao.findAllByNome(valorBusca)
 					);
 					break;
 			}
