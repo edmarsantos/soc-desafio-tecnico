@@ -10,8 +10,6 @@ import br.com.soc.sistema.vo.FuncionarioVo;
 
 public class FuncionarioBusiness {
 
-	private static final String FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO = "Foi informado um caracter no lugar de um numero";
-
 	public List<FuncionarioVo> trazerTodosOsFuncionarios() {
 
 		try (FuncionarioDao dao = new FuncionarioDao()) {
@@ -42,6 +40,23 @@ public class FuncionarioBusiness {
 					codigo,
 					funcionarioVo.getNome()
 			);
+
+			if (registrosAfetados == 0) {
+
+				throw new BusinessException(
+						"Funcionário não encontrado."
+				);
+			}
+		}
+	}
+
+	public void excluirFuncionario(String codigo) {
+
+		long id = validarCodigo(codigo);
+
+		try (FuncionarioDao dao = new FuncionarioDao()) {
+
+			int registrosAfetados = dao.deleteFuncionario(id);
 
 			if (registrosAfetados == 0) {
 

@@ -57,6 +57,27 @@ public class FuncionarioDao extends Dao {
 		}
 	}
 
+	public int deleteFuncionario(long codigo) {
+
+		StringBuilder query = new StringBuilder(
+				"DELETE FROM funcionario WHERE rowid = ?"
+		);
+
+		try (PreparedStatement ps =
+					 getConexao().prepareStatement(query.toString())) {
+
+			ps.setLong(1, codigo);
+
+			return ps.executeUpdate();
+
+		} catch (SQLException e) {
+
+			throw new TechnicalException(
+					"Não foi possível excluir o funcionário.", e
+			);
+		}
+	}
+
 	public List<FuncionarioVo> findAllFuncionarios() {
 
 		StringBuilder query = new StringBuilder(

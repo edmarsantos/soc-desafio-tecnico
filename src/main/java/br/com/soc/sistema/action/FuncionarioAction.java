@@ -118,6 +118,30 @@ public class FuncionarioAction extends Action {
 		}
 	}
 
+	public String excluir() {
+
+		if (!"POST".equalsIgnoreCase(
+				ServletActionContext.getRequest().getMethod())) {
+
+			return REDIRECT;
+		}
+
+		try {
+
+			business.excluirFuncionario(
+					funcionarioVo == null ? null : funcionarioVo.getRowid()
+			);
+
+			return REDIRECT;
+
+		} catch (BusinessException e) {
+
+			addActionError(e.getMessage());
+
+			return todos();
+		}
+	}
+
 	public List<OpcoesComboBuscar> getListaOpcoesCombo(){
 		return Arrays.asList(OpcoesComboBuscar.values());
 	}
