@@ -17,6 +17,42 @@
             <result name="input">/funcionario/cadFuncionario_i.jsp</result>
         	<result name="redirect" type="redirectAction">todosFuncionarios</result>
         </action>
+
+        <action name="todosAgendas" class="br.com.soc.sistema.action.AgendaAction" method="todos">
+            <result name="success">/agenda/cadAgenda_b.jsp</result>
+            <result name="input">/agenda/cadAgenda_b.jsp</result>
+        </action>
+
+        <action name="filtrarAgendas" class="br.com.soc.sistema.action.AgendaAction" method="filtrar">
+            <result name="success">/agenda/cadAgenda_b.jsp</result>
+            <result name="input">/agenda/cadAgenda_b.jsp</result>
+        </action>
+
+        <action name="novoAgendas" class="br.com.soc.sistema.action.AgendaAction" method="novo">
+            <result name="input">/agenda/cadAgenda_i.jsp</result>
+            <result name="redirect" type="redirectAction">todosAgendas</result>
+        </action>
+
+        <action name="editarAgendas"
+                class="br.com.soc.sistema.action.AgendaAction"
+                method="editar">
+
+            <result name="success">/agenda/cadAgenda_b.jsp</result>
+            <result name="input">/agenda/cadAgenda_i.jsp</result>
+
+        </action>
+
+        <action name="atualizarAgendas" class="br.com.soc.sistema.action.AgendaAction" method="atualizar">
+            <result name="input">/agenda/cadAgenda_i.jsp</result>
+            <result name="redirect" type="redirectAction">todosAgendas</result>
+        </action>
+
+        <action name="excluirAgendas" class="br.com.soc.sistema.action.AgendaAction" method="excluir">
+            <result name="success">/agenda/cadAgenda_b.jsp</result>
+            <result name="input">/agenda/cadAgenda_b.jsp</result>
+            <result name="redirect" type="redirectAction">todosAgendas</result>
+        </action>
+
     </package>
 
 </struts>
