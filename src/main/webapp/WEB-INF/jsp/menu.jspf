@@ -9,6 +9,10 @@
            var="menuAgendas"
            includeParams="none"/>
 
+    <s:url action="todosCompromissos"
+           var="menuCompromissos"
+           includeParams="none"/>
+
     <a href="${menuFuncionarios}"
        class="btn btn-primary">
 
@@ -22,5 +26,13 @@
         <s:text name="label.menu.agendas"/>
 
     </a>
+
+       <a href="${menuCompromissos}"
+           class="btn btn-primary">
+
+            <s:text name="label.menu.compromissos"/>
+
+        </a>
+
 
 </nav>
