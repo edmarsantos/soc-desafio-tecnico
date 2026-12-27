@@ -1,0 +1,26 @@
+<nav class="d-flex flex-wrap gap-2 mt-3 mb-3"
+     aria-label="Navegação principal">
+
+    <s:url action="todosFuncionarios"
+           var="menuFuncionarios"
+           includeParams="none"/>
+
+    <s:url action="todosAgendas"
+           var="menuAgendas"
+           includeParams="none"/>
+
+    <a href="${menuFuncionarios}"
+       class="btn btn-primary">
+
+        <s:text name="label.menu.funcionarios"/>
+
+    </a>
+
+    <a href="${menuAgendas}"
+       class="btn btn-primary">
+
+        <s:text name="label.menu.agendas"/>
+
+    </a>
+
+</nav>

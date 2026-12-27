@@ -9,6 +9,7 @@
 	</head>
 	<body class="bg-secondary">	
 		<div class="container">
+		  <%@ include file="/WEB-INF/jsp/menu.jspf" %>
 		<s:if test="hasActionErrors()">
             <div class="alert alert-danger mt-3" role="alert">
                 <s:actionerror/>
