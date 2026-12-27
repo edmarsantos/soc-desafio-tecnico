@@ -18,7 +18,8 @@ public class FuncionarioAction extends Action {
 	private FuncionarioBusiness business = new FuncionarioBusiness();
 	private FuncionarioFilter filtrar = new FuncionarioFilter();
 	private FuncionarioVo funcionarioVo = new FuncionarioVo();
-	
+	private boolean edicao;
+
 	public String todos() {
 		funcionarios.addAll(business.trazerTodosOsFuncionarios());	
 
@@ -66,16 +67,81 @@ public class FuncionarioAction extends Action {
 			return INPUT;
 		}
 	}
-	
+
 	public String editar() {
-		if(funcionarioVo.getRowid() == null)
-			return REDIRECT;
-		
-		funcionarioVo = business.buscarFuncionarioPor(funcionarioVo.getRowid());
-		
-		return INPUT;
+
+		try {
+
+			funcionarioVo = business.buscarFuncionarioPor(
+					funcionarioVo.getRowid()
+			);
+
+			if (funcionarioVo == null) {
+				throw new BusinessException(
+						"Funcionário não encontrado."
+				);
+			}
+
+			edicao = true;
+
+			return INPUT;
+
+		} catch (BusinessException e) {
+
+			addActionError(e.getMessage());
+
+			return todos();
+		}
 	}
-	
+
+	public String atualizar() {
+
+		if (!"POST".equalsIgnoreCase(
+				ServletActionContext.getRequest().getMethod())) {
+
+			return REDIRECT;
+		}
+
+		edicao = true;
+
+		try {
+
+			business.atualizarFuncionario(funcionarioVo);
+
+			return REDIRECT;
+
+		} catch (BusinessException e) {
+
+			addActionError(e.getMessage());
+
+			return INPUT;
+		}
+	}
+
+	public String excluir() {
+
+		if (!"POST".equalsIgnoreCase(
+				ServletActionContext.getRequest().getMethod())) {
+
+			return REDIRECT;
+		}
+
+		try {
+
+			business.excluirFuncionario(
+					funcionarioVo == null ? null : funcionarioVo.getRowid()
+			);
+
+			return REDIRECT;
+
+		} catch (BusinessException e) {
+
+			addActionError(e.getMessage());
+
+			return todos();
+		}
+	}
+
 	public List<OpcoesComboBuscar> getListaOpcoesCombo(){
 		return Arrays.asList(OpcoesComboBuscar.values());
 	}
@@ -103,4 +169,9 @@ public class FuncionarioAction extends Action {
 	public void setFuncionarioVo(FuncionarioVo funcionarioVo) {
 		this.funcionarioVo = funcionarioVo;
 	}
+
+	public boolean isEdicao() {
+		return edicao;
+	}
+
 }

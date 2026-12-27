@@ -59,8 +59,13 @@
 					<tbody>
 						<s:iterator value="funcionarios" >
 							<tr>
-								<td>${rowid}</td>
-								<td>${nome}</td>
+								<td>
+                                    <s:property value="rowid" escapeHtml="true"/>
+                                </td>
+
+                                <td>
+                                    <s:property value="nome" escapeHtml="true"/>
+                                </td>
 								<td class="text-end">
 									<s:url action="editarFuncionarios" var="editar">
 										<s:param name="funcionarioVo.rowid" value="rowid"></s:param>
@@ -70,9 +75,15 @@
 										<s:text name="label.editar"/>
 									</a>
 
-									<a href="#" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmarExclusao">
-										<s:text name="label.excluir"/>
-									</a>
+									<button type="button"
+                                            class="btn btn-danger"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#confirmarExclusao"
+                                            data-funcionario-id="<s:property value='rowid'/>">
+
+                                        <s:text name="label.excluir"/>
+
+                                    </button>
 								</td>
 							</tr>
 						</s:iterator>
@@ -97,34 +108,100 @@
 			</div>
 		</div>
 		
-		<div  class="modal fade" id="confirmarExclusao" 
-			data-bs-backdrop="static" data-bs-keyboard="false"
-			tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-		  <div class="modal-dialog" role="document">
-		    <div class="modal-content">
-		      <div class="modal-header">
-		        <h5 class="modal-title"><s:text name="label.modal.titulo"/></h5>
-		        
-		        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-		      </div>
-		      
-		      <div class="modal-body">
-		      	<span><s:text name="label.modal.corpo"/></span>
-		      </div>
-		      
-		      <div class="modal-footer">
-	        	<a class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Close">
-					<s:text name="label.nao"/>
-				</a>
-	        	
-				<s:a id="excluir" class="btn btn-primary" style="width: 75px;">
-					<s:text name="label.sim"/>
-				</s:a>						
-		      </div>
-		    </div>		    
-		  </div>
-		</div>
-		
+		<div class="modal fade"
+             id="confirmarExclusao"
+             data-bs-backdrop="static"
+             data-bs-keyboard="false"
+             tabindex="-1"
+             aria-labelledby="staticBackdropLabel"
+             aria-hidden="true">
+
+            <div class="modal-dialog" role="document">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title" id="staticBackdropLabel">
+                            <s:text name="label.modal.titulo"/>
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Close">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <span>
+                            <s:text name="label.modal.corpo"/>
+                        </span>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+
+                            <s:text name="label.nao"/>
+
+                        </button>
+
+                        <s:form action="excluirFuncionarios"
+                                method="post">
+
+                            <input type="hidden"
+                                   id="funcionarioExcluirId"
+                                   name="funcionarioVo.rowid"/>
+
+                            <button type="submit"
+                                    id="excluir"
+                                    class="btn btn-primary"
+                                    style="width: 75px;"
+                                    disabled>
+
+                                <s:text name="label.sim"/>
+
+                            </button>
+
+                        </s:form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
 		<script src="webjars/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
-	</body>
-</html>
+
+        <script>
+
+            const modalExclusao =
+                document.getElementById('confirmarExclusao');
+
+            modalExclusao.addEventListener('show.bs.modal', function (event) {
+
+                const botao = event.relatedTarget;
+
+                const codigo = botao
+                    ? botao.getAttribute('data-funcionario-id')
+                    : '';
+
+                document.getElementById('funcionarioExcluirId').value =
+                    codigo || '';
+
+                document.getElementById('excluir').disabled =
+                    !codigo;
+
+            });
+
+        </script>
+
+        </body>
+        </html>
