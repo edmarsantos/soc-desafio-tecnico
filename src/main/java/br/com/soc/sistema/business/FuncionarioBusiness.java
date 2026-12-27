@@ -22,28 +22,33 @@ public class FuncionarioBusiness {
 
 	public void salvarFuncionario(FuncionarioVo funcionarioVo) {
 
-		if (funcionarioVo == null ||
-				funcionarioVo.getNome() == null ||
-				funcionarioVo.getNome().trim().isEmpty()) {
-
-			throw new BusinessException(
-					"O nome do funcionário é obrigatório."
-			);
-		}
-
-		String nome = funcionarioVo.getNome().trim();
-
-		if (nome.length() > 255) {
-			throw new BusinessException(
-					"O nome deve possuir no máximo 255 caracteres."
-			);
-		}
-
-		funcionarioVo.setNome(nome);
+		validarNome(funcionarioVo);
 
 		try (FuncionarioDao dao = new FuncionarioDao()) {
 
 			dao.insertFuncionario(funcionarioVo);
+		}
+	}
+
+	public void atualizarFuncionario(FuncionarioVo funcionarioVo) {
+
+		validarNome(funcionarioVo);
+
+		long codigo = validarCodigo(funcionarioVo.getRowid());
+
+		try (FuncionarioDao dao = new FuncionarioDao()) {
+
+			int registrosAfetados = dao.updateFuncionario(
+					codigo,
+					funcionarioVo.getNome()
+			);
+
+			if (registrosAfetados == 0) {
+
+				throw new BusinessException(
+						"Funcionário não encontrado."
+				);
+			}
 		}
 	}
 
@@ -74,22 +79,17 @@ public class FuncionarioBusiness {
 			switch (filter.getOpcoesCombo()) {
 
 				case ID:
-					try {
 
-						Integer codigo = Integer.parseInt(valorBusca);
+					long codigo = validarCodigo(valorBusca);
 
-						FuncionarioVo funcionario =
-								dao.findByCodigo(codigo);
+					FuncionarioVo funcionario =
+							dao.findByCodigo(codigo);
 
-						if (funcionario != null) {
-							funcionarios.add(funcionario);
-						}
+					if (funcionario != null) {
 
-					} catch (NumberFormatException e) {
-						throw new BusinessException(
-								"Informe um código numérico válido."
-						);
+						funcionarios.add(funcionario);
 					}
+
 					break;
 
 				case NOME:
@@ -105,13 +105,64 @@ public class FuncionarioBusiness {
 
 	public FuncionarioVo buscarFuncionarioPor(String codigo) {
 
+		long id = validarCodigo(codigo);
+
 		try (FuncionarioDao dao = new FuncionarioDao()) {
 
-			Integer cod = Integer.parseInt(codigo);
-			return dao.findByCodigo(cod);
-
-		} catch (NumberFormatException e) {
-			throw new BusinessException(FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO);
+			return dao.findByCodigo(id);
 		}
 	}
+
+	private void validarNome(FuncionarioVo funcionarioVo) {
+
+		if (funcionarioVo == null ||
+				funcionarioVo.getNome() == null ||
+				funcionarioVo.getNome().trim().isEmpty()) {
+
+			throw new BusinessException(
+					"O nome do funcionário é obrigatório."
+			);
+		}
+
+		String nome = funcionarioVo.getNome().trim();
+
+		if (nome.length() > 255) {
+
+			throw new BusinessException(
+					"O nome deve possuir no máximo 255 caracteres."
+			);
+		}
+
+		funcionarioVo.setNome(nome);
+	}
+
+	private long validarCodigo(String codigo) {
+
+		if (codigo == null || codigo.trim().isEmpty()) {
+
+			throw new BusinessException(
+					"O código do funcionário é obrigatório."
+			);
+		}
+
+		try {
+
+			long id = Long.parseLong(codigo.trim());
+
+			if (id <= 0) {
+				throw new BusinessException(
+						"O código do funcionário deve ser maior que zero."
+				);
+			}
+
+			return id;
+
+		} catch (NumberFormatException e) {
+
+			throw new BusinessException(
+					"Informe um código numérico válido."
+			);
+		}
+	}
+
 }

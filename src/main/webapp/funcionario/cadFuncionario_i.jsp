@@ -9,17 +9,27 @@
 	</head>
 	<body class="bg-secondary">
 
-		<div class="container">
+        <div class="container">
 
-		 <s:if test="hasActionErrors()">
-                    <div class="alert alert-danger mt-3" role="alert">
-                        <s:actionerror/>
-                    </div>
-                </s:if>
+            <s:if test="hasActionErrors()">
+                <div class="alert alert-danger mt-3" role="alert">
+                    <s:actionerror/>
+                </div>
+            </s:if>
 
-			<s:form action="/novoFuncionarios.action" method="post">
+            <s:if test="edicao">
+                <s:set var="acaoFormulario"
+                       value="'atualizarFuncionarios'"/>
+            </s:if>
 
-				<div class="card mt-5">
+            <s:else>
+                <s:set var="acaoFormulario"
+                       value="'novoFuncionarios'"/>
+            </s:else>
+
+            <s:form action="%{#acaoFormulario}" method="post">
+
+                <div class="card mt-5">
 					<div class="card-header">
 						<div class="row">
 							<div class="col-sm-5">
@@ -28,7 +38,17 @@
 							</div>
 							
 							<div class="col-sm">
-								<h5 class="card-title">Novo Funcionário</h5>
+								<h5 class="card-title">
+
+                                    <s:if test="edicao">
+                                        Editar Funcionário
+                                    </s:if>
+
+                                    <s:else>
+                                        Novo Funcionário
+                                    </s:else>
+
+                                </h5>
 							</div>
 						</div>
 					</div>
@@ -64,9 +84,26 @@
                                 Salvar
                             </button>
 
-                            <s:url action="novoFuncionarios"
-                                   var="limparFormulario"
-                                   includeParams="none"/>
+                            <s:if test="edicao">
+
+                                <s:url action="editarFuncionarios"
+                                       var="limparFormulario"
+                                       includeParams="none">
+
+                                    <s:param name="funcionarioVo.rowid"
+                                             value="funcionarioVo.rowid"/>
+
+                                </s:url>
+
+                            </s:if>
+
+                            <s:else>
+
+                                <s:url action="novoFuncionarios"
+                                       var="limparFormulario"
+                                       includeParams="none"/>
+
+                            </s:else>
 
                             <a href="${limparFormulario}"
                                class="btn btn-secondary col-sm-4 offset-sm-2">

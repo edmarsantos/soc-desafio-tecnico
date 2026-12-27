@@ -33,6 +33,30 @@ public class FuncionarioDao extends Dao {
 		}
 	}
 
+	public int updateFuncionario(long codigo, String nome) {
+
+		StringBuilder query = new StringBuilder(
+				"UPDATE funcionario SET nm_funcionario = ? "
+		).append("WHERE rowid = ?");
+
+		try (PreparedStatement ps =
+					 getConexao().prepareStatement(query.toString())) {
+
+			int i = 1;
+
+			ps.setString(i++, nome);
+			ps.setLong(i++, codigo);
+
+			return ps.executeUpdate();
+
+		} catch (SQLException e) {
+
+			throw new TechnicalException(
+					"Não foi possível atualizar o funcionário.", e
+			);
+		}
+	}
+
 	public List<FuncionarioVo> findAllFuncionarios() {
 
 		StringBuilder query = new StringBuilder(
@@ -102,7 +126,7 @@ public class FuncionarioDao extends Dao {
 		}
 	}
 
-	public FuncionarioVo findByCodigo(Integer codigo) {
+	public FuncionarioVo findByCodigo(long codigo) {
 
 		StringBuilder query = new StringBuilder(
 				"SELECT rowid id, nm_funcionario nome FROM funcionario "
@@ -111,7 +135,7 @@ public class FuncionarioDao extends Dao {
 		try (PreparedStatement ps =
 					 getConexao().prepareStatement(query.toString())) {
 
-			ps.setInt(1, codigo);
+			ps.setLong(1, codigo);
 
 			try (ResultSet rs = ps.executeQuery()) {
 
