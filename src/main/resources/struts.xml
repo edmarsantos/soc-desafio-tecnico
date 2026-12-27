@@ -53,6 +53,37 @@
             <result name="redirect" type="redirectAction">todosAgendas</result>
         </action>
 
+        <action name="todosCompromissos"  class="br.com.soc.sistema.action.CompromissoAction"  method="todos">
+            <result name="success">/compromisso/cadCompromisso_b.jsp</result>
+            <result name="input">/compromisso/cadCompromisso_b.jsp</result>
+        </action>
+
+        <action name="filtrarCompromissos" class="br.com.soc.sistema.action.CompromissoAction" method="filtrar">
+            <result name="success">/compromisso/cadCompromisso_b.jsp</result>
+            <result name="input">/compromisso/cadCompromisso_b.jsp</result>
+        </action>
+
+        <action name="novoCompromissos"  class="br.com.soc.sistema.action.CompromissoAction" method="novo">
+            <result name="input">/compromisso/cadCompromisso_i.jsp</result>
+            <result name="redirect" type="redirectAction">todosCompromissos</result>
+        </action>
+
+        <action name="editarCompromissos" class="br.com.soc.sistema.action.CompromissoAction" method="editar">
+            <result name="success">/compromisso/cadCompromisso_b.jsp</result>
+            <result name="input">/compromisso/cadCompromisso_i.jsp</result>
+        </action>
+
+        <action name="atualizarCompromissos" class="br.com.soc.sistema.action.CompromissoAction" method="atualizar">
+            <result name="input">/compromisso/cadCompromisso_i.jsp</result>
+            <result name="redirect" type="redirectAction">todosCompromissos</result>
+        </action>
+
+        <action name="excluirCompromissos" class="br.com.soc.sistema.action.CompromissoAction" method="excluir">
+            <result name="success">/compromisso/cadCompromisso_b.jsp</result>
+            <result name="input">/compromisso/cadCompromisso_b.jsp</result>
+            <result name="redirect" type="redirectAction">todosCompromissos</result>
+        </action>
+
     </package>
 
 </struts>
