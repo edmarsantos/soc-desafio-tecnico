@@ -787,7 +787,7 @@ O desenvolvimento foi organizado de forma incremental, com branches por funciona
 | Regras de negócio | `feature/business-rules` | [PR #6](https://github.com/edmarsantos/soc-desafio-tecnico/pull/6) |
 | Relatório e Excel | `feature/appointment-report` | [PR #7](https://github.com/edmarsantos/soc-desafio-tecnico/pull/7) |
 | Testes e qualidade | `feature/project-quality` | [PR #8](https://github.com/edmarsantos/soc-desafio-tecnico/pull/8) |
-| Documentação | `feature/project-documentation` | — |
+| Documentação | `feature/project-documentation` | [PR #9](https://github.com/edmarsantos/soc-desafio-tecnico/pull/9) |
 
 Essa estratégia permitiu evoluir a aplicação de maneira organizada, validar as funcionalidades por etapas e reduzir o risco de regressões.
 
