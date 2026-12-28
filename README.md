@@ -60,7 +60,6 @@ Os resultados correspondem à baseline validada do projeto. Os badges de integra
 - [Integração contínua e SonarCloud](#integração-contínua-e-sonarcloud)
 - [Estratégia de desenvolvimento](#estratégia-de-desenvolvimento)
 - [Decisões técnicas](#decisões-técnicas)
-- [Limitações e evoluções futuras](#limitações-e-evoluções-futuras)
 - [Autor](#autor)
 
 ---
