@@ -96,31 +96,30 @@ public class FuncionarioBusiness {
 
 		valorBusca = valorBusca.trim();
 
+		switch (filter.getOpcoesCombo()) {
 
-		try (FuncionarioDao dao = new FuncionarioDao()) {
+			case ID:
 
-			switch (filter.getOpcoesCombo()) {
+				FuncionarioVo funcionario =
+						buscarFuncionarioPor(valorBusca);
 
-				case ID:
+				if (funcionario != null) {
 
-					long codigo = validarCodigo(valorBusca);
+					funcionarios.add(funcionario);
+				}
 
-					FuncionarioVo funcionario =
-							dao.findByCodigo(codigo);
+				break;
 
-					if (funcionario != null) {
+			case NOME:
 
-						funcionarios.add(funcionario);
-					}
+				try (FuncionarioDao dao = new FuncionarioDao()) {
 
-					break;
-
-				case NOME:
 					funcionarios.addAll(
 							dao.findAllByNome(valorBusca)
 					);
-					break;
-			}
+				}
+
+				break;
 		}
 
 		return funcionarios;

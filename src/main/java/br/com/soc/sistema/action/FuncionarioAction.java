@@ -73,7 +73,7 @@ public class FuncionarioAction extends Action {
 		try {
 
 			funcionarioVo = business.buscarFuncionarioPor(
-					funcionarioVo.getRowid()
+					funcionarioVo == null ? null : funcionarioVo.getRowid()
 			);
 
 			if (funcionarioVo == null) {

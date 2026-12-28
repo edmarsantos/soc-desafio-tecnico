@@ -27,12 +27,12 @@ public enum OpcoesComboBuscar {
 		this.descricao = descricao;
 	}
 	
-	public static OpcoesComboBuscar buscarPor(String codigo) throws IllegalArgumentException {
-		if(codigo == null)
-			throw new IllegalArgumentException("informe um codigo valido");
+	public static OpcoesComboBuscar buscarPor(String codigo) {
+		if(codigo == null || codigo.trim().isEmpty())
+			throw new BusinessException("Selecione uma opção de pesquisa.");
 		
-		OpcoesComboBuscar opcao = getOpcao(codigo)
-				.orElseThrow(() -> new BusinessException("Codigo informado nao existe"));
+		OpcoesComboBuscar opcao = getOpcao(codigo.trim())
+				.orElseThrow(() -> new BusinessException("Opção de pesquisa inválida."));
 		
 		return opcao;
 	}
