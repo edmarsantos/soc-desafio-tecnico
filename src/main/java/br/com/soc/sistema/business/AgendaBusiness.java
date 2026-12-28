@@ -132,31 +132,29 @@ public class AgendaBusiness {
 
         valorBusca = valorBusca.trim();
 
-        try (AgendaDao dao = new AgendaDao()) {
+        switch (opcao) {
 
-            switch (opcao) {
+            case ID:
 
-                case ID:
+                AgendaVo agenda = buscarAgendaPor(valorBusca);
 
-                    long codigo = validarCodigo(valorBusca);
+                if (agenda != null) {
 
-                    AgendaVo agenda = dao.findByCodigo(codigo);
+                    agendas.add(agenda);
+                }
 
-                    if (agenda != null) {
+                break;
 
-                        agendas.add(agenda);
-                    }
+            case NOME:
 
-                    break;
-
-                case NOME:
+                try (AgendaDao dao = new AgendaDao()) {
 
                     agendas.addAll(
                             dao.findAllByNome(valorBusca)
                     );
+                }
 
-                    break;
-            }
+                break;
         }
 
         return agendas;
