@@ -84,6 +84,29 @@
             <result name="redirect" type="redirectAction">todosCompromissos</result>
         </action>
 
+           <action name="abrirRelatorioCompromissos" class="br.com.soc.sistema.action.RelatorioCompromissoAction" method="abrir">
+            <result name="success">/relatorio/relatorioCompromisso.jsp</result>
+            <result name="input">/relatorio/relatorioCompromisso.jsp</result>
+        </action>
+
+        <action name="pesquisarRelatorioCompromissos" class="br.com.soc.sistema.action.RelatorioCompromissoAction" method="pesquisar">
+            <result name="success">/relatorio/relatorioCompromisso.jsp</result>
+            <result name="input">/relatorio/relatorioCompromisso.jsp</result>
+        </action>
+
+        <action name="exportarRelatorioCompromissos"  class="br.com.soc.sistema.action.RelatorioCompromissoAction"  method="exportarExcel">
+            <result name="success">/relatorio/relatorioCompromisso.jsp</result>
+            <result name="input">/relatorio/relatorioCompromisso.jsp</result>
+            <result name="excel" type="stream">
+                <param name="contentType">application/vnd.openxmlformats-officedocument.spreadsheetml.sheet</param>
+                <param name="inputName">arquivoExcel</param>
+                <param name="contentDisposition">attachment;filename="relatorio-compromissos.xlsx"</param>
+                <param name="bufferSize">4096</param>
+                <param name="allowCaching">false</param>
+            </result>
+
+        </action>
+
     </package>
 
 </struts>
