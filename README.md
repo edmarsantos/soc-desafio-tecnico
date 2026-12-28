@@ -811,45 +811,6 @@ Essa estratégia permitiu evoluir a aplicação de maneira organizada, validar a
 
 ---
 
-## Limitações e evoluções futuras
-
-A aplicação foi desenvolvida para avaliação técnica, respeitando o escopo e a estrutura do desafio.
-
-### Limitações conhecidas
-
-- O banco H2 utiliza armazenamento em memória.
-- A aplicação não possui autenticação ou autorização por perfil.
-- A aplicação não impede compromissos simultâneos; a regra implementada considera a disponibilidade do período da agenda.
-- A coordenação das operações é restrita a uma única instância da aplicação.
-- A pesquisa por nome utiliza os curingas disponíveis nas consultas SQL.
-- Não foram implementados testes automatizados de navegador.
-- Algumas dependências legadas possuem vulnerabilidades conhecidas e exigiriam revisão antes de uma utilização em produção.
-
-### Considerações de segurança
-
-O projeto destina-se exclusivamente à avaliação técnica em ambiente local e isolado.
-
-O servidor Jetty pode aceitar conexões provenientes de outras interfaces de rede. Utilize mecanismos de proteção do ambiente para impedir acessos externos não autorizados.
-
-**Não exponha a aplicação ou o console H2 à internet.**
-
-Uma implantação em produção exigiria, entre outras medidas, atualização das dependências legadas, autenticação, controle de acesso, restrição dos serviços administrativos e revisão de segurança.
-
-### Possíveis evoluções
-
-- Atualização do framework e das dependências legadas.
-- Autenticação e autorização.
-- Persistência em banco de dados externo.
-- Validação de conflitos entre compromissos.
-- Paginação de resultados.
-- Testes automatizados de interface.
-- Análise automatizada de vulnerabilidades das dependências.
-- Monitoramento e observabilidade.
-
-Essas evoluções não integram o escopo funcional obrigatório desta entrega.
-
----
-
 ## Autor
 
 **Edmar Santos**
@@ -860,5 +821,3 @@ Pós-graduando em Engenharia e Arquitetura de Software — FIAP.
 [![GitHub](https://img.shields.io/badge/GitHub-edmarsantos-181717?logo=github)](https://github.com/edmarsantos)
 
 ---
-
-Projeto desenvolvido para fins de avaliação técnica no processo seletivo da SOC.
