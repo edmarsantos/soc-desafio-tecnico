@@ -13,6 +13,10 @@
            var="menuCompromissos"
            includeParams="none"/>
 
+     <s:url action="abrirRelatorioCompromissos"
+           var="menuRelatorios"
+           includeParams="none"/>
+
     <a href="${menuFuncionarios}"
        class="btn btn-primary">
 
@@ -34,5 +38,11 @@
 
         </a>
 
+   <a href="${menuRelatorios}"
+       class="btn btn-primary">
+
+        <s:text name="label.menu.relatorios"/>
+
+    </a>
 
 </nav>
