@@ -12,14 +12,14 @@ import br.com.soc.sistema.dao.FuncionarioDao;
 
 import br.com.soc.sistema.exception.BusinessException;
 import br.com.soc.sistema.infra.PeriodoDisponivel;
+import br.com.soc.sistema.infra.OperacoesIntegradas;
 
 import br.com.soc.sistema.vo.AgendaVo;
 import br.com.soc.sistema.vo.CompromissoVo;
 import br.com.soc.sistema.vo.FuncionarioVo;
 
+
 public class CompromissoBusiness {
-    private static final LocalTime MEIO_DIA =
-            LocalTime.of(12, 0);
 
     public List<CompromissoVo> trazerTodosOsCompromissos() {
 
@@ -29,7 +29,7 @@ public class CompromissoBusiness {
         }
     }
 
-    public void salvarCompromisso(CompromissoVo compromissoVo) {
+    private void salvarCompromissoInterno(CompromissoVo compromissoVo) {
 
         validarCamposObrigatorios(compromissoVo);
 
@@ -63,7 +63,7 @@ public class CompromissoBusiness {
         }
     }
 
-    public void atualizarCompromisso(
+    private void  atualizarCompromissoInterno(
             CompromissoVo compromissoVo) {
 
         validarCamposObrigatorios(compromissoVo);
@@ -111,7 +111,7 @@ public class CompromissoBusiness {
         }
     }
 
-    public void excluirCompromisso(String codigo) {
+    private void excluirCompromissoInterno(String codigo) {
 
         long id = validarCodigo(
                 codigo,
@@ -312,35 +312,31 @@ public class CompromissoBusiness {
                         agenda.getPeriodoDisponivel()
                 );
 
+        if (periodo.permiteHorario(horario)) {
+            return;
+        }
+
         switch (periodo) {
 
             case MANHA:
 
-                if (!horario.isBefore(MEIO_DIA)) {
-
-                    throw new BusinessException(
-                            "A agenda está disponível somente "
-                                    + "no período da manhã."
-                    );
-                }
-
-                break;
+                throw new BusinessException(
+                        "A agenda está disponível somente "
+                                + "no período da manhã."
+                );
 
             case TARDE:
 
-                if (horario.isBefore(MEIO_DIA)) {
+                throw new BusinessException(
+                        "A agenda está disponível somente "
+                                + "no período da tarde."
+                );
 
-                    throw new BusinessException(
-                            "A agenda está disponível somente "
-                                    + "no período da tarde."
-                    );
-                }
+            default:
 
-                break;
-
-            case AMBOS:
-
-                break;
+                throw new BusinessException(
+                        "Horário incompatível com a agenda."
+                );
         }
     }
 
@@ -370,4 +366,26 @@ public class CompromissoBusiness {
             );
         }
     }
+
+    public void salvarCompromisso(CompromissoVo compromissoVo) {
+
+        OperacoesIntegradas.executar(
+                () -> salvarCompromissoInterno(compromissoVo)
+        );
+    }
+
+    public void atualizarCompromisso(CompromissoVo compromissoVo) {
+
+        OperacoesIntegradas.executar(
+                () -> atualizarCompromissoInterno(compromissoVo)
+        );
+    }
+
+    public void excluirCompromisso(String codigo) {
+
+        OperacoesIntegradas.executar(
+                () -> excluirCompromissoInterno(codigo)
+        );
+    }
+
 }

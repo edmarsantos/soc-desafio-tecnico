@@ -1,6 +1,7 @@
 package br.com.soc.sistema.infra;
 
 import br.com.soc.sistema.exception.BusinessException;
+import java.time.LocalTime;
 
 public enum PeriodoDisponivel {
 
@@ -10,6 +11,7 @@ public enum PeriodoDisponivel {
 
     private final int codigo;
     private final String descricao;
+    private static final LocalTime MEIO_DIA = LocalTime.of(12, 0);
 
     PeriodoDisponivel(int codigo, String descricao) {
 
@@ -46,5 +48,28 @@ public enum PeriodoDisponivel {
                 "Período disponível inválido."
         );
     }
+
+    public boolean permiteHorario(LocalTime horario) {
+
+        if (horario == null) {
+            return false;
+        }
+
+        switch (this) {
+
+            case MANHA:
+                return horario.isBefore(MEIO_DIA);
+
+            case TARDE:
+                return !horario.isBefore(MEIO_DIA);
+
+            case AMBOS:
+                return true;
+
+            default:
+                return false;
+        }
+    }
+
 
 }

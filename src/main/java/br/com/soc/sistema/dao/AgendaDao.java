@@ -5,6 +5,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import br.com.soc.sistema.exception.RegistroVinculadoException;
 
 import br.com.soc.sistema.exception.TechnicalException;
 import br.com.soc.sistema.vo.AgendaVo;
@@ -65,18 +66,25 @@ public class AgendaDao extends Dao {
 
     public int deleteAgenda(long codigo) {
 
-        StringBuilder query = new StringBuilder(
-                "DELETE FROM agenda WHERE rowid = ?"
-        );
+        String query =
+                "DELETE FROM agenda WHERE rowid = ?";
 
         try (PreparedStatement ps =
-                     getConexao().prepareStatement(query.toString())) {
+                     getConexao().prepareStatement(query)) {
 
             ps.setLong(1, codigo);
 
             return ps.executeUpdate();
 
         } catch (SQLException e) {
+
+            if ("23503".equals(e.getSQLState())) {
+
+                throw new RegistroVinculadoException(
+                        "A agenda possui registros vinculados.",
+                        e
+                );
+            }
 
             throw new TechnicalException(
                     "Não foi possível excluir a agenda.", e

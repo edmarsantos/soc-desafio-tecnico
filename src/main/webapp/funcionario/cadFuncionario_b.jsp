@@ -141,6 +141,12 @@
                             <s:text name="label.modal.corpo"/>
                         </span>
 
+                        <div class="alert alert-warning mt-3 mb-0">
+
+                            <s:text name="label.modal.aviso.cascata"/>
+
+                        </div>
+
                     </div>
 
                     <div class="modal-footer">
