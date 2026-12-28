@@ -8,6 +8,10 @@ import br.com.soc.sistema.exception.BusinessException;
 import br.com.soc.sistema.infra.OpcoesComboBuscar;
 import br.com.soc.sistema.infra.PeriodoDisponivel;
 import br.com.soc.sistema.vo.AgendaVo;
+import br.com.soc.sistema.exception.RegistroVinculadoException;
+import br.com.soc.sistema.dao.CompromissoDao;
+import br.com.soc.sistema.vo.CompromissoVo;
+import br.com.soc.sistema.infra.OperacoesIntegradas;
 
 public class AgendaBusiness {
     public List<AgendaVo> trazerTodasAsAgendas() {
@@ -29,12 +33,17 @@ public class AgendaBusiness {
         }
     }
 
-    public void atualizarAgenda(AgendaVo agendaVo) {
+    private void atualizarAgendaInterno(AgendaVo agendaVo) {
 
         validarNome(agendaVo);
         validarPeriodoDisponivel(agendaVo);
 
         long codigo = validarCodigo(agendaVo.getRowid());
+
+        validarCompromissosVinculados(
+                codigo,
+                agendaVo.getPeriodoDisponivel()
+        );
 
         try (AgendaDao dao = new AgendaDao()) {
 
@@ -53,7 +62,14 @@ public class AgendaBusiness {
         }
     }
 
-    public void excluirAgenda(String codigo) {
+    public void atualizarAgenda(AgendaVo agendaVo) {
+
+        OperacoesIntegradas.executar(
+                () -> atualizarAgendaInterno(agendaVo)
+        );
+    }
+
+    private void excluirAgendaInterno(String codigo) {
 
         long id = validarCodigo(codigo);
 
@@ -67,7 +83,21 @@ public class AgendaBusiness {
                         "Agenda não encontrada."
                 );
             }
+
+        } catch (RegistroVinculadoException e) {
+
+            throw new BusinessException(
+                    "Não é possível excluir a agenda, "
+                            + "pois existem compromissos vinculados."
+            );
         }
+    }
+
+    public void excluirAgenda(String codigo) {
+
+        OperacoesIntegradas.executar(
+                () -> excluirAgendaInterno(codigo)
+        );
     }
 
     public AgendaVo buscarAgendaPor(String codigo) {
@@ -190,5 +220,36 @@ public class AgendaBusiness {
         PeriodoDisponivel.buscarPor(
                 agendaVo.getPeriodoDisponivel()
         );
+    }
+
+    private void validarCompromissosVinculados(
+            long codigoAgenda,
+            Integer novoPeriodo) {
+
+        PeriodoDisponivel periodo =
+                PeriodoDisponivel.buscarPor(novoPeriodo);
+
+        if (periodo == PeriodoDisponivel.AMBOS) {
+            return;
+        }
+
+        try (CompromissoDao dao = new CompromissoDao()) {
+
+            List<CompromissoVo> compromissos =
+                    dao.findAllByAgenda(codigoAgenda);
+
+            for (CompromissoVo compromisso : compromissos) {
+
+                if (!periodo.permiteHorario(
+                        compromisso.getHorario())) {
+
+                    throw new BusinessException(
+                            "Não é possível alterar o período "
+                                    + "da agenda, pois existem compromissos "
+                                    + "incompatíveis com a nova disponibilidade."
+                    );
+                }
+            }
+        }
     }
 }

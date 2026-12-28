@@ -7,6 +7,7 @@ import br.com.soc.sistema.dao.FuncionarioDao;
 import br.com.soc.sistema.exception.BusinessException;
 import br.com.soc.sistema.filter.FuncionarioFilter;
 import br.com.soc.sistema.vo.FuncionarioVo;
+import br.com.soc.sistema.infra.OperacoesIntegradas;
 
 public class FuncionarioBusiness {
 
@@ -50,7 +51,7 @@ public class FuncionarioBusiness {
 		}
 	}
 
-	public void excluirFuncionario(String codigo) {
+	private void excluirFuncionarioInterno(String codigo) {
 
 		long id = validarCodigo(codigo);
 
@@ -65,6 +66,13 @@ public class FuncionarioBusiness {
 				);
 			}
 		}
+	}
+
+	public void excluirFuncionario(String codigo) {
+
+		OperacoesIntegradas.executar(
+				() -> excluirFuncionarioInterno(codigo)
+		);
 	}
 
 	public List<FuncionarioVo> filtrarFuncionarios(
